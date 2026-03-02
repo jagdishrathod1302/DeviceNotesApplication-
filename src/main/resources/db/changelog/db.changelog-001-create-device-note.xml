@@ -1,0 +1,44 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="001-create-device-note" author="jaggu">
+
+        <createTable tableName="device_note">
+
+            <!--Primary Key -->
+            <column name="id" type="BIGINT" autoIncrement="true">
+                 <constraints primaryKey="true"
+                              primaryKeyName="pk_device_note"
+                              nullable="false"/>
+            </column>
+
+            <!--Foreign Key-->
+
+              <column name="device_id" type="BIGINT">
+                  <constraints nullable="false"/>
+              </column>
+
+            <!--Business Data-->
+            <column name="note" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+
+            <!--Audit Columns-->
+            <column name="created_at"
+                    type="TIMESTAMP"
+                    defaultValueComputed="CURRENT_TIMESTAMP"/>
+            <column name="created_by" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Add Index for Performance -->
+        <createIndex tableName="idx_device_note_device_id" indexName="device_note">
+            <column name="device_id"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>
